@@ -5,8 +5,8 @@ import MainContent from './Components/MainContent.jsx'
 function App() {
   return (
     <>
-      <Navbar/>
-      <MainContent/>
+      {/* <Navbar/> */}
+      {/* <MainContent/> */}
     </>
   );
 }

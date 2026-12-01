@@ -10,13 +10,3 @@ function Navbar(){
 }
 
 export default Navbar
-// export default function Navbar() {
-//     return (
-//         <header>
-//             <nav>
-//                 <img src="../src/assets/hero.webp" />
-//                 <span>ReactFacts</span>
-//             </nav>
-//         </header>
-//     )
-// }

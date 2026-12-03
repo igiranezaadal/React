@@ -6,17 +6,14 @@ function CustomHook() {
     'https://jsonplaceholder.typicode.com/posts'
   );
 
-  // 1. Handle Loading State
   if (loading) {
     return <p>Loading...</p>;
   }
 
-  // 2. Handle Error State
   if (error) {
     return <p style={{ color: 'red' }}>Error: {error}</p>;
   }
 
-  // 3. Render List of Posts
   return (
     <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
       <h1>Posts</h1>

@@ -1,15 +1,16 @@
-// import { useState } from 'react'
 import Navbar from './Components/Navbar.jsx'
 import MainContent from './Components/MainContent.jsx'
+import CustomHook from './CustomHook.js'
 
-function App() {
+export default function App() {
   return (
     <>
-      {/* <Navbar/> */}
-      {/* <MainContent/> */}
+      <Navbar/>
+      <MainContent/>
+      <CustomHook/>
     </>
   );
 }
 
-export default App
+
   

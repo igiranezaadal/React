@@ -1,0 +1,64 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eeeeee;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app h1 {
+  color: #0d0c1b;
+}
+
+.stopwatch {
+  width: min(100%, 420px);
+  padding: 32px 20px;
+  border-radius: 12px;
+  background: #0d0c1b;
+  text-align: center;
+}
+
+.timer {
+  margin-bottom: 32px;
+  color: #f5f5f5;
+  font-family: monospace;
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.controls button {
+  min-width: 100px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #e42a2a;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #bd2020;
+}
+
+.controls button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}

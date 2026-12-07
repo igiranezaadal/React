@@ -1,45 +1,52 @@
+import { useState, useCallback, useRef } from 'react';
 
-import { useState, useEffect } from 'react';
+/**
+ * @typedef {Object} Post
+ * @property {number} userId
+ * @property {number} id
+ * @property {string} title
+ * @property {string} body
+ */
 
-export function useFetchAPi(url) {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+export function useFetchApi() {
+  /** @type {[Post[], Function]} */
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const lastUrlRef = useRef('');
 
-  useEffect(() => {
-    // AbortController cancels the fetch if the component unmounts or the URL changes
-    const controller = new AbortController();
+  const refetch = useCallback(async (targetUrl) => {
+    const urlToFetch =
+      typeof targetUrl === 'string' ? targetUrl.trim() : lastUrlRef.current;
 
-    const fetchData = async () => {
-      setLoading(true);
-      setError(null);
+    if (!urlToFetch) {
+      setError('Please enter a valid URL.');
+      return;
+    }
 
-      try {
-        const response = await fetch(url, { signal: controller.signal });
+    lastUrlRef.current = urlToFetch;
+    setLoading(true);
+    setError(null);
 
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
-        const result = await response.json();
-        setData(result);
-      } catch (err) {
-        // Ignore abort errors caused by component cleanup
-        if (err.name !== 'AbortError') {
-          setError(err.message || 'Something went wrong');
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
+    try {
+      const response = await fetch(urlToFetch);
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
       }
-    };
 
-    fetchData();
+      const data = await response.json();
+      if (!Array.isArray(data)) {
+        throw new Error('Expected an array of posts from the API.');
+      }
 
-    // Cleanup function
-    return () => controller.abort();
-  }, [url]);
+      setPosts(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong.');
+      setPosts([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  return { data, loading, error };
+  return { posts, refetch, loading, error };
 }
